@@ -1,0 +1,24 @@
+class Solution:
+    def wordPattern(self, pattern: str, s: str) -> bool:
+        words = s.split()
+
+        if len(pattern) != len(words):
+            return False
+
+        char_map = {}
+        word_map = {}
+
+        for ch, word in zip(pattern, words):
+
+            if ch in char_map:
+                if char_map[ch] != word:
+                    return False
+
+            if word in word_map:
+                if word_map[word] != ch:
+                    return False
+
+            char_map[ch] = word
+            word_map[word] = ch
+
+        return True
